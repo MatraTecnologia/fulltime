@@ -1,0 +1,72 @@
+---
+// Faixa de banners logo abaixo do header: atalho pro app de games (atividades
+// infantis) e destaque pro FullTime Conecta (ferramenta para profissionais neuro).
+// URLs vêm de env (PUBLIC_*), com fallback pro ambiente local.
+import { safeHref } from "@/lib/url"
+
+const gamesUrl = safeHref(import.meta.env.PUBLIC_GAMES_URL ?? 'http://localhost:3002') ?? '#'
+const conectaUrl = safeHref(import.meta.env.PUBLIC_CONECTA_URL ?? '#') ?? '#'
+---
+<section class="mx-auto max-w-7xl px-6 pt-6" aria-label="Destaques Full Time">
+  <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+    <!-- Games: atividades para crianças -->
+    <a
+      href={gamesUrl}
+      class="promo-card group relative flex flex-wrap items-center gap-4 sm:flex-nowrap overflow-hidden rounded-card bg-gradient-to-r from-brand-amber via-[#ff8a3d] to-[#ff5d8f] p-5 text-brand-navy shadow-card transition hover:-translate-y-0.5 hover:shadow-lifted sm:p-6"
+    >
+      <span aria-hidden="true" class="pointer-events-none absolute -right-6 -top-8 h-32 w-32 rounded-full bg-white/20"></span>
+      <span aria-hidden="true" class="pointer-events-none absolute -bottom-10 right-24 h-24 w-24 rounded-full bg-white/15"></span>
+
+      <span aria-hidden="true" class="promo-bounce relative grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-white text-3xl shadow-soft">🎮</span>
+
+      <div class="relative min-w-0 flex-1">
+        <span class="inline-block rounded-pill bg-white/90 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wide text-[#d9466f]">Para os pequenos</span>
+        <p class="mt-1.5 font-display text-lg font-extrabold leading-tight text-white drop-shadow-sm sm:text-xl">
+          Jogos e atividades que estimulam o desenvolvimento
+        </p>
+      </div>
+
+      <span class="relative inline-flex w-full shrink-0 items-center justify-center gap-1.5 sm:w-auto rounded-pill bg-white px-4 py-2.5 text-sm font-bold text-brand-navy shadow-soft transition group-hover:gap-2.5">
+        Atividades para sua criança <span aria-hidden="true">→</span>
+      </span>
+    </a>
+
+    <!-- FullTime Conecta: ferramenta para profissionais neuro -->
+    <a
+      href={conectaUrl}
+      class="promo-card group relative flex flex-wrap items-center gap-4 sm:flex-nowrap overflow-hidden rounded-card bg-gradient-to-r from-brand-navy via-brand-purple to-brand-blue p-5 text-white shadow-card transition hover:-translate-y-0.5 hover:shadow-lifted sm:p-6"
+    >
+      <span aria-hidden="true" class="pointer-events-none absolute -right-8 -top-10 h-36 w-36 rounded-full bg-white/10"></span>
+      <span aria-hidden="true" class="pointer-events-none absolute -bottom-12 right-28 h-24 w-24 rounded-full bg-brand-amber/20"></span>
+
+      <span aria-hidden="true" class="relative grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-white/15 text-3xl ring-1 ring-white/30 backdrop-blur">🧠</span>
+
+      <div class="relative min-w-0 flex-1">
+        <span class="inline-flex items-center gap-1.5 rounded-pill bg-brand-amber px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wide text-brand-navy">
+          <span class="promo-ping relative flex h-1.5 w-1.5"><span class="absolute inset-0 rounded-full bg-brand-navy"></span></span>
+          Novo · FullTime Conecta
+        </span>
+        <p class="mt-1.5 font-display text-lg font-extrabold leading-tight sm:text-xl">
+          A ferramenta dos profissionais do neurodesenvolvimento
+        </p>
+      </div>
+
+      <span class="relative inline-flex w-full shrink-0 items-center justify-center gap-1.5 sm:w-auto rounded-pill bg-brand-amber px-4 py-2.5 text-sm font-bold text-brand-navy shadow-soft transition group-hover:gap-2.5">
+        Conhecer o Conecta <span aria-hidden="true">→</span>
+      </span>
+    </a>
+  </div>
+</section>
+
+<style>
+  @keyframes promo-bounce {
+    0%, 100% { transform: translateY(0) rotate(0); }
+    50% { transform: translateY(-4px) rotate(-6deg); }
+  }
+  @keyframes promo-ping {
+    0% { box-shadow: 0 0 0 0 rgba(3, 46, 91, 0.6); }
+    100% { box-shadow: 0 0 0 6px rgba(3, 46, 91, 0); }
+  }
+  .promo-bounce { animation: promo-bounce 2.4s ease-in-out infinite; }
+  .promo-ping > span { animation: promo-ping 1.4s ease-out infinite; }
+</style>

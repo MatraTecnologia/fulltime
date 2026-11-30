@@ -2,6 +2,8 @@
 interface ImportMetaEnv {
   readonly API_URL?: string
   readonly NEXT_PUBLIC_API_URL?: string
+  readonly PUBLIC_GAMES_URL?: string
+  readonly PUBLIC_CONECTA_URL?: string
 }
 interface ImportMeta { readonly env: ImportMetaEnv }
 

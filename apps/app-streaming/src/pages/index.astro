@@ -1,5 +1,6 @@
 ---
 import AppLayout from "@/layouts/AppLayout.astro"
+import PromoBanners from "@/components/home/PromoBanners.astro"
 import Hero from "@/components/home/Hero.astro"
 import ContinueWatching from "@/components/home/ContinueWatching.astro"
 import CourseGrid from "@/components/home/CourseGrid.astro"
@@ -21,6 +22,7 @@ const [courses, enrollments] = await Promise.all([
 ])
 ---
 <AppLayout title="Início — Full Time" user={Astro.locals.user}>
+  <PromoBanners />
   <Hero course={courses[0]} />
   <ContinueWatching enrollments={enrollments} />
   <Trilhas />
