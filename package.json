@@ -9,6 +9,7 @@
     "db:push": "turbo run db:push"
   },
   "devDependencies": {
+    "@prisma/prisma7": "^7.10.1",
     "turbo": "2.10.0"
   }
 }

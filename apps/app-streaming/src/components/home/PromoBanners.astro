@@ -1,13 +1,9 @@
 ---
-// Faixa de banners logo abaixo do header: atalho pro app de games (atividades
+// Cards de destaque (abaixo das Trilhas): atalho pro app de games (atividades
 // infantis) e destaque pro FullTime Conecta (ferramenta para profissionais neuro).
-// URLs vêm de env (PUBLIC_*), com fallback pro ambiente local.
-import { safeHref } from "@/lib/url"
-
-const gamesUrl = safeHref(import.meta.env.PUBLIC_GAMES_URL ?? 'http://localhost:3002') ?? '#'
-const conectaUrl = safeHref(import.meta.env.PUBLIC_CONECTA_URL ?? '#') ?? '#'
+import { GAMES_URL as gamesUrl, CONECTA_URL as conectaUrl } from "@/lib/links"
 ---
-<section class="mx-auto max-w-7xl px-6 pt-6" aria-label="Destaques Full Time">
+<section class="mx-auto max-w-7xl px-6 py-6" aria-label="Destaques Full Time">
   <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
     <!-- Games: atividades para crianças -->
     <a

@@ -1,0 +1,18 @@
+---
+// Faixa logo abaixo do header: chamada pra encontrar profissional no FullTime Conecta.
+import { CONECTA_URL } from "@/lib/links"
+---
+<div class="bg-brand-navy text-white">
+  <div class="mx-auto flex max-w-[1440px] flex-wrap items-center justify-center gap-x-4 gap-y-2 px-6 py-2.5 text-center sm:justify-between sm:text-left">
+    <p class="flex items-center gap-2 text-sm font-semibold">
+      <span aria-hidden="true" class="text-base">🔎</span>
+      <span class="text-white/90"><strong class="font-extrabold text-brand-amber">Ache o profissional agora</strong> para a sua criança</span>
+    </p>
+    <a
+      href={CONECTA_URL}
+      class="inline-flex items-center gap-1.5 rounded-pill bg-brand-amber px-4 py-1.5 text-sm font-bold text-brand-navy shadow-soft transition hover:gap-2.5 hover:brightness-105"
+    >
+      Encontrar profissional <span aria-hidden="true">→</span>
+    </a>
+  </div>
+</div>

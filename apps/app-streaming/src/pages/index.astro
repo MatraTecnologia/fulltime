@@ -22,10 +22,10 @@ const [courses, enrollments] = await Promise.all([
 ])
 ---
 <AppLayout title="Início — Full Time" user={Astro.locals.user}>
-  <PromoBanners />
   <Hero course={courses[0]} />
   <ContinueWatching enrollments={enrollments} />
   <Trilhas />
+  <PromoBanners />
   <CourseGrid title="Formações em destaque" subtitle="Conteúdos selecionados para a sua prática profissional." courses={courses} />
   <section class="mx-auto max-w-7xl px-6 py-8">
     <div class="grid grid-cols-1 gap-4 lg:grid-cols-3">

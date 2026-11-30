@@ -1,11 +1,15 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro"
 import { AppHeader } from "@/components/app/AppHeader.tsx"
+import SubHeader from "@/components/app/SubHeader.astro"
 interface Props { title: string; user: App.Locals['user'] }
 const { title, user } = Astro.props
 const query = Astro.url.searchParams.get('q') ?? ''
 ---
 <BaseLayout title={title} noindex>
-  <AppHeader client:load user={user} query={query} />
+  <div class="sticky top-0 z-40">
+    <AppHeader client:load user={user} query={query} />
+    <SubHeader />
+  </div>
   <slot />
 </BaseLayout>

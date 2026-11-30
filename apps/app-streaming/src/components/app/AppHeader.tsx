@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Avatar } from '@fulltime/ui'
 import { signOut } from '@/lib/auth-client'
 import { IconSearch } from '@/components/icons'
+import { GAMES_URL, CONECTA_URL } from '@/lib/links'
 
 interface Props {
   user: { name: string; image: string | null; role: string } | null
@@ -43,6 +44,22 @@ export const AppHeader = ({ user, query = '' }: Props) => {
             </a>
           ))}
         </nav>
+
+        {/* Atalhos coloridos pro ecossistema: tratados como "mais uma página" do menu */}
+        <div className="hidden shrink-0 items-center gap-2 lg:flex">
+          <a
+            href={GAMES_URL}
+            className="inline-flex items-center gap-1.5 rounded-pill bg-gradient-to-r from-brand-amber to-[#ff5d8f] px-3.5 py-1.5 text-sm font-bold text-white shadow-soft transition hover:-translate-y-px hover:brightness-105"
+          >
+            <span aria-hidden="true">🎮</span> Atividades
+          </a>
+          <a
+            href={CONECTA_URL}
+            className="inline-flex items-center gap-1.5 rounded-pill bg-gradient-to-r from-brand-purple to-brand-blue px-3.5 py-1.5 text-sm font-bold text-white shadow-soft transition hover:-translate-y-px hover:brightness-105"
+          >
+            <span aria-hidden="true">🧠</span> Conecta
+          </a>
+        </div>
 
         <form action="/formacoes" method="get" role="search" className="relative mx-auto hidden w-full max-w-sm md:block">
           <IconSearch className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-brand-navy/40" />
