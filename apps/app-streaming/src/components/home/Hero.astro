@@ -5,17 +5,16 @@ const { course } = Astro.props
 ---
 {course && (
   <section class="mx-auto max-w-7xl px-6 pt-6">
-    <div class="relative flex min-h-[340px] items-center overflow-hidden sm:min-h-[440px]">
+    <div class="relative flex min-h-[340px] items-center overflow-hidden rounded-card bg-brand-navy/5 shadow-card sm:min-h-[440px]">
       {course.coverImage && (
         <img
           src={course.coverImage}
           alt=""
-          class="banner-fade pointer-events-none absolute inset-0 h-full w-full object-cover"
+          class="pointer-events-none absolute inset-0 h-full w-full object-cover object-[center_30%]"
         />
       )}
-      {/* fade lateral pro fundo branco, garante leitura do texto à esquerda */}
-      <div class="pointer-events-none absolute inset-0 bg-gradient-to-r from-white via-white/70 to-transparent"></div>
-      <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-white via-transparent to-transparent"></div>
+      {/* imagem ocupa 100% do banner; gradiente suave só atrás do texto (esquerda) */}
+      <div class="pointer-events-none absolute inset-0 bg-gradient-to-r from-white/90 via-white/40 to-transparent sm:via-white/20"></div>
 
       <div class="relative max-w-xl px-4 py-10 sm:px-8">
         <span class="inline-block rounded-pill bg-brand-blue px-3 py-1 text-xs font-semibold text-white">Em destaque</span>

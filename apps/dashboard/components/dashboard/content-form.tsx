@@ -64,7 +64,6 @@ export const ContentForm = ({
   const createLesson = useCreateLesson(slug)
 
   const moduleItems = Object.fromEntries(modules.map((m) => [m.id, m.title]))
-  const targetModule = modules.find((m) => m.id === moduleId)
 
   const busy = submitting || uploadingThumbnail || createLesson.isPending
 
@@ -138,7 +137,6 @@ export const ContentForm = ({
           durationSec: parseDuration(duration),
           videoSource: embedRef ? videoSource : undefined,
           videoRef: embedRef,
-          order: targetModule?.lessons.length,
         },
       })
 
